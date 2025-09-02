@@ -2,7 +2,11 @@ package runner;
 
 import java.net.MalformedURLException;
 import java.net.URL;
+
+import org.openqa.selenium.Alert;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import org.openqa.selenium.support.events.EventFiringDecorator;
@@ -33,9 +37,24 @@ public class TestSample {
             driver = new EventFiringDecorator<>(listener).decorate(driver);
 
             // Start your script from here
-            driver.get("https://demo.automation");
+            driver.get("https://demo.automationtesting.in/Alerts.html");
 
             // Perform any additional actions (e.g., interacting with elements)
+             // Step 2: Handle Alert with OK
+            WebElement alertWithOkBtn = driver.findElement(By.xpath("//button[contains(text(),'click the button to display an alert box:')]"));
+            alertWithOkBtn.click();
+            Alert alert = driver.switchTo().alert();
+            alert.accept(); // Accept the first alert
+
+            // Step 3: Click "Alert with OK & Cancel" tab
+            WebElement alertWithOkCancelTab = driver.findElement(By.xpath("//a[contains(text(),'Alert with OK & Cancel')]"));
+            alertWithOkCancelTab.click();
+
+            // Step 4: Handle Confirm box: Click button to display confirm box
+            WebElement confirmBoxBtn = driver.findElement(By.xpath("//button[contains(text(),'click the button to display a confirm box')]"));
+            confirmBoxBtn.click();
+            Alert confirmAlert = driver.switchTo().alert();
+            confirmAlert.dismiss(); // Dismiss the confirm alert (Cancel)
         
         } catch (MalformedURLException e) {
             e.printStackTrace();
